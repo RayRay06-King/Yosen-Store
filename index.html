@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOSEN STORE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000000;
+            color: #e4e4e7;
+            min-height: 100vh;
+            padding: 28px 16px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .brand-logo {
+            width: 170px;
+            height: auto;
+            margin: 0 auto 12px auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        header h1 {
+            font-size: 24px;
+            letter-spacing: 2px;
+            color: #f4f4f5;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 10px rgba(220, 38, 38, 0.25);
+        }
+
+        header p {
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .card {
+            background-color: #0d0e11;
+            border: 1px solid #262930;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .card h2 {
+            font-size: 16px;
+            margin-bottom: 14px;
+            color: #f4f4f5;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background-color: #dc2626;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 12px;
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
+            text-align: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            box-shadow: 0 0 8px rgba(220, 38, 38, 0.6);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            background-color: #050507;
+            border: 1px solid #32363f;
+            border-radius: 8px;
+            color: #f4f4f5;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+        }
+
+        .helper-text {
+            font-size: 12px;
+            color: #71717a;
+            margin-top: 8px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 12px;
+        }
+
+        .option-item {
+            background-color: #07080a;
+            border: 1px solid #262930;
+            border-radius: 10px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .option-item:hover {
+            border-color: #525866;
+            background-color: #121418;
+        }
+
+        .option-item.active {
+            border-color: #dc2626;
+            background-color: #181113;
+            box-shadow: 0 0 12px rgba(220, 38, 38, 0.2);
+        }
+
+        .item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f4f4f5;
+            margin-bottom: 4px;
+        }
+
+        .item-price {
+            font-size: 13px;
+            color: #9ca3af;
+        }
+
+        .option-item.active .item-price {
+            color: #fca5a5;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #d4d4d8;
+        }
+
+        .summary-row.total {
+            border-top: 1px solid #262930;
+            padding-top: 12px;
+            margin-top: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .summary-row.total span:last-child {
+            color: #ef4444;
+        }
+
+        .btn-buy {
+            width: 100%;
+            padding: 14px;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #ffffff;
+            border: 1px solid #ef4444;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-buy:hover {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.85);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background-color: #0d0e11;
+            border: 1px solid #dc2626;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 100%;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.25);
+        }
+
+        .modal-content h3 {
+            color: #f4f4f5;
+            margin-bottom: 8px;
+        }
+
+        .modal-details {
+            text-align: left;
+            background-color: #050507;
+            border: 1px solid #262930;
+            border-radius: 8px;
+            padding: 14px;
+            margin: 16px 0;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #e4e4e7;
+        }
+
+        .btn-close {
+            width: 100%;
+            padding: 10px;
+            background-color: #262930;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-close:hover {
+            background-color: #dc2626;
+        }
+        .site-footer {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #262930;
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background-color: #0d0e11;
+    border: 1px solid #262930;
+    border-radius: 8px;
+    color: #e4e4e7;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+    border-color: #dc2626;
+    color: #ffffff;
+    background-color: #181113;
+    box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
+}
+
+.copyright {
+    font-size: 12px;
+    color: #71717a;
+    letter-spacing: 0.4px;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <img src="YOSEN LOGO.png" alt="Yosen Foundation Store Logo" class="brand-logo">
+            <h1>YOSEN FOUNDATION STORE</h1>
+            <p>Top Up Robux Cepat? di Yosen Ajeee!</p>
+        </header>
+
+        <div class="card">
+            <h2><span class="step-badge">1</span>Masukkan Username Roblox</h2>
+            <input type="text" id="username" placeholder="Contoh: JustRayHans06" autocomplete="off">
+            <p class="helper-text">Pastikan username benar dan tidak menggunakan display name.</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="step-badge">2</span>Pilih Nominal Robux</h2>
+            <div class="grid" id="robuxGrid"></div>
+        </div>
+
+        <div class="card">
+            <h2><span class="step-badge">3</span>Pilih Metode Pembayaran</h2>
+            <div class="grid" id="paymentGrid"></div>
+        </div>
+
+        <div class="card">
+            <h2><span class="step-badge">4</span>Ringkasan Pesanan</h2>
+            <div class="summary-row">
+                <span>Username</span>
+                <span id="sumUser">-</span>
+            </div>
+            <div class="summary-row">
+                <span>Nominal</span>
+                <span id="sumItem">-</span>
+            </div>
+            <div class="summary-row">
+                <span>Metode Pembayaran</span>
+                <span id="sumPayment">-</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total Bayar</span>
+                <span id="sumTotal">Rp 0</span>
+            </div>
+            <button class="btn-buy" id="btnBuy">Beli Sekarang</button>
+        </div>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <h3>Pesanan Dibuat</h3>
+            <p style="font-size: 13px; color: #9ca3af;">Simpan detail pesanan di bawah ini.</p>
+            <div class="modal-details" id="modalDetails"></div>
+            <button class="btn-close" id="btnCloseModal">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        const robuxPackages = [
+            { id: 1, amount: '100 Robux', price: 17000 },
+            { id: 2, amount: '500 Robux', price: 78000 },
+            { id: 3, amount: '1.000 Robux', price: 150000 },
+            { id: 4, amount: '2.000 Robux', price: 310000 },
+            { id: 5, amount: '5.250 Robux', price: 770000 },
+            { id: 6, amount: '11.000 Robux', price: 1540000 },
+            { id: 7, amount: '24.000 Robux', price: 3245000 },
+            { id: 8, amount: '50.000 Robux', price: 6700000 }
+        ]
+
+        const paymentMethods = [
+            { id: 'qris', name: 'QRIS', fee: 0 },
+            { id: 'dana', name: 'DANA', fee: 0 },
+            { id: 'gopay', name: 'GoPay', fee: 1000 },
+            { id: 'ovo', name: 'OVO', fee: 1000 },
+            { id: 'va', name: 'Virtual Account', fee: 2500 }
+        ];
+
+        let selectedPackage = null;
+        let selectedPayment = null;
+
+        const usernameInput = document.getElementById('username');
+        const robuxGrid = document.getElementById('robuxGrid');
+        const paymentGrid = document.getElementById('paymentGrid');
+        const sumUser = document.getElementById('sumUser');
+        const sumItem = document.getElementById('sumItem');
+        const sumPayment = document.getElementById('sumPayment');
+        const sumTotal = document.getElementById('sumTotal');
+        const btnBuy = document.getElementById('btnBuy');
+        const orderModal = document.getElementById('orderModal');
+        const modalDetails = document.getElementById('modalDetails');
+        const btnCloseModal = document.getElementById('btnCloseModal');
+
+        function formatRupiah(number) {
+            return 'Rp ' + number.toLocaleString('id-ID');
+        }
+
+        function updateSummary() {
+            const user = usernameInput.value.trim();
+            sumUser.textContent = user || '-';
+            sumItem.textContent = selectedPackage ? selectedPackage.amount : '-';
+            sumPayment.textContent = selectedPayment ? selectedPayment.name : '-';
+
+            const basePrice = selectedPackage ? selectedPackage.price : 0;
+            const fee = selectedPayment ? selectedPayment.fee : 0;
+            sumTotal.textContent = formatRupiah(basePrice + fee);
+        }
+
+        function renderRobux() {
+            robuxPackages.forEach(pkg => {
+                const div = document.createElement('div');
+                div.className = 'option-item';
+                div.innerHTML = `
+                    <div class="item-title">${pkg.amount}</div>
+                    <div class="item-price">${formatRupiah(pkg.price)}</div>
+                `;
+                div.addEventListener('click', () => {
+                    document.querySelectorAll('#robuxGrid .option-item').forEach(el => el.classList.remove('active'));
+                    div.classList.add('active');
+                    selectedPackage = pkg;
+                    updateSummary();
+                });
+                robuxGrid.appendChild(div);
+            });
+        }
+
+        function renderPayments() {
+            paymentMethods.forEach(method => {
+                const div = document.createElement('div');
+                div.className = 'option-item';
+                const feeText = method.fee === 0 ? 'Gratis biaya admin' : 'Biaya ' + formatRupiah(method.fee);
+                div.innerHTML = `
+                    <div class="item-title">${method.name}</div>
+                    <div class="item-price">${feeText}</div>
+                `;
+                div.addEventListener('click', () => {
+                    document.querySelectorAll('#paymentGrid .option-item').forEach(el => el.classList.remove('active'));
+                    div.classList.add('active');
+                    selectedPayment = method;
+                    updateSummary();
+                });
+                paymentGrid.appendChild(div);
+            });
+        }
+
+        usernameInput.addEventListener('input', updateSummary);
+
+        btnBuy.addEventListener('click', () => {
+            const user = usernameInput.value.trim();
+            if (!user) {
+                alert('Silakan masukkan username Roblox terlebih dahulu.');
+                usernameInput.focus();
+                return;
+            }
+            if (!selectedPackage) {
+                alert('Silakan pilih nominal Robux terlebih dahulu.');
+                return;
+            }
+            if (!selectedPayment) {
+                alert('Silakan pilih metode pembayaran terlebih dahulu.');
+                return;
+            }
+
+            const total = selectedPackage.price + selectedPayment.fee;
+            const orderId = 'YSN-' + Math.floor(100000 + Math.random() * 900000);
+
+            modalDetails.innerHTML = `
+                <div><strong>Store:</strong> ＹŌＳＥＮ ＦＯＵＮＤＡＴＩOＮ</div>
+                <div><strong>Order ID:</strong> ${orderId}</div>
+                <div><strong>Username:</strong> ${user}</div>
+                <div><strong>Item:</strong> ${selectedPackage.amount}</div>
+                <div><strong>Pembayaran:</strong> ${selectedPayment.name}</div>
+                <div><strong>Total:</strong> ${formatRupiah(total)}</div>
+            `;
+            orderModal.style.display = 'flex';
+        });
+
+        btnCloseModal.addEventListener('click', () => {
+            orderModal.style.display = 'none';
+        });
+
+        renderRobux();
+        renderPayments();
+    </script>
+    <footer class="site-footer">
+    <div class="social-links">
+        <a href="https://www.roblox.com/share/g/589987660" target="_blank" rel="noopener noreferrer" class="social-btn">
+            Roblox Community
+        </a>
+        <a href="https://discord.gg/UpBUNejNE" target="_blank" rel="noopener noreferrer" class="social-btn">
+            Discord Server
+        </a>
+    </div>
+    <p class="copyright">&copy; 2026 ＹŌＳＥＮ ＦＯＵＮＤＡＴＩOＮ. All rights reserved.</p>
+</footer>
+</body>
+</html>
